@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Appunti Orizzontali Migliorati</title>
+
+  <!-- Favicon e icone mobile -->
+  <link rel="icon" href="icon.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.jpg">
+  <link rel="icon" sizes="192x192" href="icon.jpg">
+  <meta name="theme-color" content="#f9f7f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <style>
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 20px);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background-color: #f9f7f1;
+      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      background-repeat: repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #333333;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Griglia 2x2 per le card */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      justify-items: center;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    /* Sfondo immagini specifiche */
+    .card.appunti {
+      background: url('appunti.jpg') no-repeat center center;
+      background-size: cover;
+    }
+
+    .card.idee {
+      background: url('idee.jpg') no-repeat center center;
+      background-size: cover;
+    }
+
+    .card.todo {
+      background: url('listacosedafare.jpg') no-repeat center center;
+      background-size: cover;
+    }
+
+    .card.altro {
+      background: url('altro.jpg') no-repeat center center;
+      background-size: cover;
+    }
+
+    /* Rettangolo trasparente con titolo */
+    .card-title-box {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      text-align: left;
+      padding: 8px 12px;
+    }
+
+    .card-title-box span {
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    /* Barra delle icone */
+    .icon-bar {
+      width: 90%;
+      max-width: 600px;
+      margin-top: 24px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .icon-bar svg {
+      width: 32px;
+      height: 32px;
+      fill: #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .icon-bar svg:hover {
+      transform: scale(1.2);
+    }
+
+    /* Media query tablet e mobile */
+    @media (max-width: 700px){
+      .card { min-height: 150px; }
+      .card-title-box span { font-size: 1rem; }
+      .icon-bar svg { width: 28px; height: 28px; }
+    }
+
+    /* Media query telefoni verticali molto stretti */
+    @media (max-width: 500px){
+      .card { min-height: 120px; }
+      .card-title-box span { font-size: 0.9rem; }
+      .icon-bar svg { width: 26px; height: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <h1>Appunti</h1>
+
+    <div class="cards-row">
+      <!-- I miei appunti -->
+      <div class="card appunti">
+        <div class="card-title-box"><span>I MIEI APPUNTI</span></div>
+      </div>
+
+      <!-- Idee -->
+      <div class="card idee">
+        <div class="card-title-box"><span>IDEE</span></div>
+      </div>
+
+      <!-- Lista cose da fare -->
+      <div class="card todo">
+        <div class="card-title-box"><span>LISTA COSE DA FARE</span></div>
+      </div>
+
+      <!-- Altro -->
+      <div class="card altro">
+        <div class="card-title-box"><span>ALTRO</span></div>
+      </div>
+    </div>
+
+    <!-- Barra icone -->
+    <div class="icon-bar">
+      <!-- Home -->
+      <svg viewBox="0 0 24 24">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+      <!-- Istruzioni -->
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+      </svg>
+      <!-- Appunti -->
+      <svg viewBox="0 0 24 24">
+        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-1 14H6v-2h12zm0-4H6v-2h12zm0-4H6V7h12z"/>
+      </svg>
+      <!-- Impostazioni -->
+      <svg viewBox="0 0 24 24">
+        <path d="M19.43 12.98l1.77-1.03-1.43-2.48-1.77 1.03a6.94 6.94 0 0 0-1.46-.85l-.27-1.88h-2.84l-.27 1.88a6.94 6.94 0 0 0-1.46.85l-1.77-1.03-1.43 2.48 1.77 1.03a6.94 6.94 0 0 0 0 1.7l-1.77 1.03 1.43 2.48 1.77-1.03a6.94 6.94 0 0 0 1.46.85l.27 1.88h2.84l.27-1.88a6.94 6.94 0 0 0 1.46-.85l1.77 1.03 1.43-2.48-1.77-1.03a6.94 6.94 0 0 0 0-1.7zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
